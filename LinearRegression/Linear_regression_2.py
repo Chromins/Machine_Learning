@@ -93,6 +93,7 @@ plt.grid(True)
 
 plt.show()
 
-
+import sys
+print(sys.executable)
 
 
