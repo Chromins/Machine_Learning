@@ -32,7 +32,7 @@ def split_data(X, y, test_size=0.2, seed=43):
     X_train, y_train = X[train_indices], y[train_indices]
     X_test, y_test = X[test_indices], y[test_indices]
 
-    return X_train, y_train, X_test, y_test
+    return X_train, X_test, y_train, y_test
 
 def scale_features(X_train, X_test, method):
     if method == 'minmax':
@@ -59,3 +59,18 @@ def standard_scale(X_train, X_test):
     X_test_scaled = (X_test - mean_train) / std_train
 
     return X_train_scaled, X_test_scaled, mean_train, std_train
+
+def prepare_data(data, pixel_max=16, classes=(3, 8)):
+    X = data[:, :-1]
+    y = data[:, -1]
+
+    X = X / pixel_max
+
+    mask = (y == classes[0]) | (y == classes[1])
+
+    X = X[mask]
+    y = y[mask]
+
+    y = (y == classes[1]).astype(int)
+
+    return X, y

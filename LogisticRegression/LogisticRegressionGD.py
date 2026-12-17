@@ -1,24 +1,12 @@
 from pathlib import Path
 import numpy as np
-from Utils.data_utils import split_data
+from Utils.data_utils import split_data, prepare_data
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent.parent
 
 DATASETS = ROOT / "Datasets"
 DIGITS = DATASETS / "Optdigits"
-
-def prepare_data(data, pixel_max=16):
-    X = data[:, :-1]
-    y = data[:, -1]
-    X = X / pixel_max
-    mask = (y == 3) | (y == 8)
-
-    X = X[mask]
-    y = y[mask]
-
-    y = (y == 8).astype(int)
-    return X, y
 
 class LogisticRegressionGD:
 
@@ -109,7 +97,7 @@ test_data = np.loadtxt(DIGITS / "optdigits.tes", delimiter=",")
 X, y = prepare_data(train_data, 16)
 X_test, y_test = prepare_data(test_data, 16)
 
-X_train, y_train, X_val, y_val = split_data(X, y)
+X_train, X_val, y_train, y_val = split_data(X, y)
 
 models = {
     "Baseline": LogisticRegressionGD(),
